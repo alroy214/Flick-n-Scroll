@@ -27,7 +27,7 @@ The original project targets Android API 30 (minimum API 16). Its historical dep
 
 ### Flickr configuration
 
-Supply your own Flickr API key using the `FLICKR_API_KEY` environment variable or in your user-level `~/.gradle/gradle.properties` (not in the repository). Without a key the app builds, but the gallery does not fetch photos. Never commit a key. The key is embedded in the compiled APK, so this is a local development configuration, not secret storage for production distribution. Use a server-side integration if a confidential credential is required.
+Supply your own Flickr API key using the `FLICKR_API_KEY` environment variable or in your user-level `~/.gradle/gradle.properties` (not in the repository). Without a key, the gallery cannot fetch photos. A current build has not been verified. Never commit a key. The key is embedded in the compiled APK, so this is a local development configuration, not secret storage for production distribution. Use a server-side integration if a confidential credential is required.
 
 ## Project status
 

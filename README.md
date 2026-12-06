@@ -1,15 +1,14 @@
 # Flick-n-Scroll
 
-A native Android photo browser demonstrating paginated image loading and a simple, scrollable gallery.
+A native Android gallery prototype exploring incremental loading of remote photos without blocking the UI, with a scroll-driven grid and a dedicated image viewer.
 
 ![Java](https://img.shields.io/badge/Java-Android-3DDC84) ![Status](https://img.shields.io/badge/Status-Portfolio-64748b)
 
-## Features
+## Engineering approach
 
-- Scrollable photo grid with incremental loading.
-- Full-size image viewing in a dedicated activity.
-- Image loading and caching with Glide.
-- Native Android views and adapters.
+- **Pagination:** the grid adapter requests additional Flickr results as the user approaches the end of the loaded collection.
+- **Data flow:** background JSON retrieval, URL extraction and UI-thread adapter updates.
+- **Rendering:** recycled grid views with Glide-backed image loading, placeholders and a separate full-size image activity.
 
 ## Tech stack
 
@@ -31,4 +30,4 @@ Supply your own Flickr API key using the `FLICKR_API_KEY` environment variable o
 
 ## Project status
 
-A small tutorial project from 2021, preserved as an example of native Android development and image pagination. Not actively maintained.
+A 2021 tutorial-based experiment, preserved as an example of native Android data loading and rendering. Not actively maintained.

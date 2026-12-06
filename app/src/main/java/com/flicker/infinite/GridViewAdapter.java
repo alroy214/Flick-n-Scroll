@@ -26,7 +26,7 @@ import static com.flicker.infinite.Utils.getJSON;
 
 public class GridViewAdapter extends ArrayAdapter {
     private static final String FLICKR_BASE_URL =  "https://api.flickr.com/services/rest/?method=flickr.photos.getRecent&extras=url_s";
-    private static final String APIKEY_SEARCH_STRING = "&api_key=REDACTED_FLICKR_KEY";
+    private static final String APIKEY_SEARCH_STRING = "&api_key=" + BuildConfig.FLICKR_API_KEY;
     private static final int NUMBER_OF_PHOTOS = 20;
     private static final String TAG = "TAGGING_FUN";
 
@@ -76,20 +76,24 @@ public class GridViewAdapter extends ArrayAdapter {
     }
 
     public void getURLArray(){
+        if (BuildConfig.FLICKR_API_KEY.isEmpty()) {
+            Log.w(TAG, "Flickr API key not configured");
+            return;
+        }
         new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
                     String rl = FLICKR_BASE_URL + APIKEY_SEARCH_STRING + "&page=" + pageNumber++ +"&per_page=" + NUMBER_OF_PHOTOS + "&format=json&nojsoncallback=1";
                     JSONArray imageArray = new JSONObject(getJSON(rl)).getJSONObject("photos").getJSONArray("photo");
-                    Log.d(TAG, "onCreate: " + rl + "\n" + imageArray);
+                    Log.d(TAG, "Loaded " + imageArray.length() + " photos");
                     for (int i = 0; i < imageArray.length(); i++) {
                         JSONObject item = imageArray.getJSONObject(i);
                         Log.d(TAG, "onCreate: \n" + item.getString("url_s"));
                         data.add(item.getString("url_s"));
                     }
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    Log.w(TAG, "Unable to load Flickr photos");
                 }
                 ((MainActivity)context).runOnUiThread(new Runnable() {
                     @Override

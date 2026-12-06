@@ -25,6 +25,10 @@ git clone https://github.com/alroy214/Flick-n-Scroll.git
 
 The original project targets Android API 30 (minimum API 16). Its historical dependencies and image service integration may require updates to build or run today.
 
+### Flickr configuration
+
+Supply your own Flickr API key using the `FLICKR_API_KEY` environment variable or in your user-level `~/.gradle/gradle.properties` (not in the repository). Without a key the app builds, but the gallery does not fetch photos. Never commit a key. The key is embedded in the compiled APK, so this is a local development configuration, not secret storage for production distribution. Use a server-side integration if a confidential credential is required.
+
 ## Project status
 
 A small tutorial project from 2021, preserved as an example of native Android development and image pagination. Not actively maintained.

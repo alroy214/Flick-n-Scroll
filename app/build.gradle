@@ -2,6 +2,11 @@ plugins {
     id 'com.android.application'
 }
 
+def flickrApiKey = project.findProperty('FLICKR_API_KEY') ?: System.getenv('FLICKR_API_KEY') ?: ''
+if (!(flickrApiKey ==~ /[a-fA-F0-9]{32}|^$/)) {
+    throw new GradleException('FLICKR_API_KEY must be a 32-character hexadecimal Flickr API key')
+}
+
 android {
     compileSdkVersion 30
     buildToolsVersion "30.0.3"
@@ -12,6 +17,7 @@ android {
         targetSdkVersion 30
         versionCode 1
         versionName "1.0"
+        buildConfigField "String", "FLICKR_API_KEY", "\"${flickrApiKey}\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
